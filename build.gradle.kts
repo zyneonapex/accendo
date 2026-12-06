@@ -1,5 +1,7 @@
 plugins {
     id("java")
+    id("application")
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 group = "com.zyneonstudios.apex"
@@ -10,11 +12,10 @@ repositories {
 }
 
 dependencies {
-    testImplementation(platform("org.junit:junit-bom:6.0.0"))
-    testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    implementation("tools.jackson.core:jackson-databind:3.3.0")
 }
 
-tasks.test {
-    useJUnitPlatform()
+tasks.shadowJar {
+    mergeServiceFiles()
+    archiveClassifier.set("")
 }
